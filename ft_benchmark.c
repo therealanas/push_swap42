@@ -6,7 +6,7 @@
 /*   By: ambename <ambename@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:29:26 by ambename          #+#    #+#             */
-/*   Updated: 2026/12/22 11:58:19 by ambename         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:48:33 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void	ft_print_disorder(double disorder)
 static void	ft_print_strategy(t_flag selected, t_flag requested)
 {
 	const char	*names[4] = {"Adaptive", "Simple", "Medium", "Complex"};
-	const char	*bounds[4] = {"", "O(n^2)", "O(n sqrt(n))", "O(n log n)"};
+	const char	*bounds[4] = {"", "O(n²)", "O(n√n)", "O(n log n)"};
 
 	ft_putstr("[bench] strategy: ");
 	ft_putstr(names[requested]);
