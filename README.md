@@ -110,18 +110,6 @@ The cost of a pass is one operation per element plus one `pa` per zero bit, so t
 
 The adaptive mode computes the disorder and chooses a strategy. It uses simple when there are five numbers or fewer, or when the disorder is below 0.2. It uses medium when the disorder is below 0.5, and complex otherwise. The choice for five numbers or fewer agrees with the measurements in the Simple section. For larger inputs, the disorder thresholds do not match the measured costs, because the cheapest strategy also depends on the number of elements. This is described in the Known limitations section.
 
-### Measured performance
-
-The figures below are averages of the operation count from `--bench` over 200 random inputs of distinct integers between 0 and 1,000,000, generated with fixed seeds, so they can be reproduced. A random input has an average disorder of about 0.50.
-
-| Strategy | 100 numbers | 500 numbers |
-|---|---|---|
-| Simple | 1,465 | 32,275 |
-| Medium | 809 | 8261 |
-| Complex | 1,084 | 6,784 |
-| Adaptive | 916 | 6784 |
-
-On random input the crossover between medium and complex falls between 400 and 500 numbers. Medium is cheaper at every size from 100 to 400 that was tested, and complex is cheaper at 500. Adaptive picks medium for about half of the random 100-element inputs and complex for the rest.
 
 ## Project structure
 
@@ -138,13 +126,13 @@ On random input the crossover between medium and complex falls between 400 and 5
 
 The headers are `push_swap.h` for the main program and `checker_bonus.h` for the checker. The checker is built from its own copies of the parsing and helper code (files with the `_bonus` suffix) rather than sharing object files with `push_swap`, so a fix to shared logic has to be made in both places.
 
-## Team and division of work
+## contributions and division of work
 
 ahoumdi worked on the medium (chunk) and complex (radix) sorts, the checker bonus, and this README.
 
 ambename worked on the rest of the mandatory part, including parsing, the stack operations, the simple sort, the benchmark output and the Makefile.
 
- Both members regularly reviewed and modified each other's code.
+Both members regularly reviewed and modified each other's code.
 
 ## Known limitations
 
@@ -161,8 +149,6 @@ Classic references used for the algorithms and the project:
 - Bucket sort, https://en.wikipedia.org/wiki/Bucket_sort (background for the chunking in the medium strategy).
 - Selection sort, https://en.wikipedia.org/wiki/Selection_sort (background for the simple strategy).
 - Inversion (discrete mathematics), https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics) (the disorder measure).
-- GNU Make manual, https://www.gnu.org/software/make/manual/ (the Makefile).
-- write(2) manual page, https://man7.org/linux/man-pages/man2/write.2.html (output and error messages).
 
 ### Use of AI
 
