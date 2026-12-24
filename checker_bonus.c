@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:22 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:38:46 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 09:43:41 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	exec_ops(t_data *data, char *ops)
 			i = 0;
 		}
 		else if (*ops == '\0')
-			return (i == 0 || check_ops(data, op) == 1);
+			return (i == 0);
 		else if (i < 3)
 			op[i++] = *ops;
 		else

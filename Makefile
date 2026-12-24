@@ -28,7 +28,10 @@ $(NAME): $(OBJ)
 $(NAME_BONUS): $(OBJ_BONUS)
 	$(CC) $(CFLAGS) $(OBJ_BONUS) -o $(NAME_BONUS)
 
-%.o: %.c push_swap.h
+$(OBJ): %.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_BONUS): %.o: %.c checker_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
