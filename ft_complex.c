@@ -6,13 +6,13 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 09:21:37 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:42:37 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:58:14 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_pow(int num, int pow)
+static int	ft_pow(int num, int pow)
 {
 	int	res;
 
@@ -22,7 +22,7 @@ int	ft_pow(int num, int pow)
 	return (res);
 }
 
-int	get_max_bit(int num)
+static int	get_max_bit(int num)
 {
 	int	i;
 	int	max;

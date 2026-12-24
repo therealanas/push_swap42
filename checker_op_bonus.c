@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:51 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:40:07 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:44:09 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,5 +82,4 @@ void	ft_move(t_data *data, t_op op)
 		ft_rotate(&data->a, op == RRA || op == RRR);
 	if (op == RB || op == RR || op == RRB || op == RRR)
 		ft_rotate(&data->b, op == RRB || op == RRR);
-	data->count[op]++;
 }

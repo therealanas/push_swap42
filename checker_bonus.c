@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:22 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/24 09:43:41 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:45:56 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,9 +103,6 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	data = (t_data){0};
-	argc = ft_parse_options(argc, argv, &data);
-	if (argc < 2)
-		ft_error(&data.a, NULL);
 	ft_parse_args(argc, argv, &data.a);
 	ops = read_ops();
 	if (exec_ops(&data, ops) == 0)

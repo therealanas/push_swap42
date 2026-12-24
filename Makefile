@@ -4,11 +4,11 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = main.c ft_parse_args.c ft_atoi.c ft_split.c \
-	ft_check_number.c utils.c ft_check_duplicate.c \
-	ft_check_range.c ft_error.c ft_free_split.c \
-	ft_free_stack.c ft_lstnew.c ft_lstadd_back.c \
-	ft_disorder.c operations.c ft_sort.c ft_simple.c \
-	ft_benchmark.c ft_medium.c ft_complex.c
+	  ft_check_number.c utils.c ft_check_duplicate.c \
+	  ft_check_range.c ft_error.c ft_free_split.c \
+	  ft_free_stack.c ft_lstnew.c ft_lstadd_back.c \
+	  ft_disorder.c operations.c ft_sort.c ft_simple.c \
+ft_benchmark.c ft_medium.c ft_complex.c
 
 SRC_BONUS = checker_bonus.c checker_op_bonus.c \
 	checker_utils_bonus.c disorder_bonus.c \
@@ -28,10 +28,10 @@ $(NAME): $(OBJ)
 $(NAME_BONUS): $(OBJ_BONUS)
 	$(CC) $(CFLAGS) $(OBJ_BONUS) -o $(NAME_BONUS)
 
-$(OBJ): %.o: %.c push_swap.h
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(OBJ_BONUS): %.o: %.c checker_bonus.h
+%_bonus.o: %_bonus.c checker_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
@@ -42,4 +42,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus

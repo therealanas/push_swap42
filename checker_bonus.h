@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:22 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/24 09:58:39 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:54:47 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,6 @@ typedef struct s_stack
 	struct s_stack	*next;
 	int				rank;
 }	t_stack;
-
-typedef enum e_flag
-{
-	ADAPTIVE,
-	SIMPLE,
-	MEDIUM,
-	COMPLEX
-}	t_flag;
 
 typedef enum e_op
 {
@@ -52,11 +44,8 @@ typedef struct s_data
 {
 	t_stack			*a;
 	t_stack			*b;
-	t_flag			strategy;
-	int				benchmark;
 	int				size;
 	double			disorder;
-	unsigned long	count[OP_COUNT];
 }	t_data;
 
 char		**ft_split(char *str);
@@ -73,7 +62,6 @@ int			ft_check_duplicate(t_stack *a, int nb);
 long		ft_atoi(const char *nptr);
 int			is_space(char str);
 int			ft_check_number(char *str);
-int			ft_parse_options(int argc, char **argv, t_data *data);
 void		disorder(t_data *data);
 const char	*ft_op_name(t_op op);
 void		ft_move(t_data *data, t_op op);

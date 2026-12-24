@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:22 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:41:09 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 15:44:46 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,46 +62,4 @@ int	ft_strcmp(char *arg, char *flag)
 		flag++;
 	}
 	return (*arg == *flag);
-}
-
-static t_flag	ft_strategy(char *arg, int used, t_data *data)
-{
-	if (used)
-		ft_error(&data->a, NULL);
-	if (ft_strcmp(arg, "--simple"))
-		return (SIMPLE);
-	if (ft_strcmp(arg, "--medium"))
-		return (MEDIUM);
-	if (ft_strcmp(arg, "--complex"))
-		return (COMPLEX);
-	if (ft_strcmp(arg, "--adaptive"))
-		return (ADAPTIVE);
-	ft_error(&data->a, NULL);
-	return (ADAPTIVE);
-}
-
-int	ft_parse_options(int argc, char **argv, t_data *data)
-{
-	int	i;
-	int	next;
-	int	has_strategy;
-
-	i = 0;
-	next = 1;
-	has_strategy = 0;
-	while (++i < argc)
-	{
-		if (ft_strcmp(argv[i], "--bench"))
-		{
-			if (data->benchmark)
-				ft_error(&data->a, NULL);
-			data->benchmark = 1;
-		}
-		else if (argv[i][0] == '-' && argv[i][1] == '-')
-			data->strategy = ft_strategy(argv[i], has_strategy++, data);
-		else
-			argv[next++] = argv[i];
-	}
-	argv[next] = NULL;
-	return (next);
 }
