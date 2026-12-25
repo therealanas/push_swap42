@@ -142,17 +142,17 @@ Each argument is split on spaces and tabs. Each resulting token is checked by `f
 
 Before sorting, `disorder` compares every pair of values. It also assigns each element a rank: the number of input values smaller than that element. Since duplicates are rejected, ranks are unique and range from `0` to `n - 1`.
 
-An inversion is a pair whose earlier element is larger than its later element. Disorder is `0` for sorted input, `1` for reverse-sorted input, and usually near `0.5` for random input. The pairwise calculation takes \(O(n^2)\) comparisons.
+An inversion is a pair whose earlier element is larger than its later element. Disorder is `0` for sorted input, `1` for reverse-sorted input, and usually near `0.5` for random input. The pairwise calculation takes O(n²) comparisons.
 
 The strategies use ranks to identify and order elements rather than relying on the raw values' magnitudes. The simple strategy's final three-element helper compares the values directly. This keeps the main sorting logic independent of the input values' signs and magnitudes.
 
-### Simple — selection-style sort
+### Simple O(n²) - Selection sort
 
 The simple strategy repeatedly finds the next smallest rank in A, rotates it to the top using the shorter direction, and pushes it to B. It stops when three elements remain, sorts those in place, and pushes the saved elements back from B to A.
 
 The three-element case is handled with at most two operations.
 
-### Medium — chunk sort
+### Medium O(n√n) - chunk sort
 
 The medium strategy divides the rank range into chunks. The chunk width is computed by the `root` helper, which returns the ceiling of the square root of the input size.
 
@@ -160,9 +160,9 @@ The first phase scans A. Values whose ranks fall inside the current chunk are pu
 
 The second phase extracts ranks from largest to smallest. For each rank, the program searches B with `ft_rank_pos`, rotates that element to the top using the shorter direction, and pushes it back to A. Bringing the largest remaining rank back first leaves A in ascending order.
 
-The chunking is intended to keep the number of emitted stack operations around \(O(n\sqrt n)\).
+The chunking is intended to keep the number of emitted stack operations around O(n√n).
 
-### Complex — binary radix sort
+### Complex O(n log n) - radix sort
 
 The complex strategy performs a least-significant-bit-first radix sort on the ranks, using base 2.
 
@@ -174,7 +174,7 @@ The number of passes is the number of bits required to represent the largest ran
 
 This preserves the relative order of elements within each bit group. Repeating the process for every bit sorts the ranks.
 
-The number of passes is \(O(\log n)\), and each pass processes the elements with pushes and rotations, giving an \(O(n\log n)\) operation count.
+The number of passes is O(log n), and each pass processes the elements with pushes and rotations, giving an O(n log n) operation count.
 
 ### Adaptive selection
 
