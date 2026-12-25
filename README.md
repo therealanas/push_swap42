@@ -2,114 +2,189 @@
 
 # push_swap
 
-## Description
+# Description
 
-push_swap is a sorting program written in C. It takes a list of integers as arguments and prints the sequence of operations that sorts them. The program works with two stacks, `a` and `b`. Stack `a` starts with the numbers in the order they were given and must end sorted in ascending order from top to bottom. Stack `b` starts empty and serves as scratch space. The program prints only operations; it never prints the sorted list itself.
+`push_swap` is a sorting program written in C. It receives a list of distinct integers and prints a sequence of stack operations that sorts them in ascending order.
 
-The eleven allowed operations are:
+The program uses two stacks:
+
+- **Stack A** starts with the input values and must finish sorted, with the smallest value at the top.
+- **Stack B** starts empty and is used as temporary storage.
+
+The program prints operations only. It does not print the final stack.
+
+The bonus program, `checker`, reads operations from standard input, applies them to the supplied input, and reports whether stack A is sorted and stack B is empty.
+
+## Allowed operations
 
 | Operation | Effect |
 |---|---|
-| `sa`, `sb`, `ss` | swap the first two elements of `a`, of `b`, or of both |
-| `pa`, `pb` | move the top element of `b` onto `a`, or the top of `a` onto `b` |
-| `ra`, `rb`, `rr` | rotate `a`, `b`, or both upward: the top element goes to the bottom |
-| `rra`, `rrb`, `rrr` | reverse-rotate `a`, `b`, or both: the bottom element goes to the top |
+| `sa`, `sb`, `ss` | Swap the first two elements of A, B, or both |
+| `pa`, `pb` | Push the top element of B to A, or A to B |
+| `ra`, `rb`, `rr` | Rotate A, B, or both upward: the top element moves to the bottom |
+| `rra`, `rrb`, `rrr` | Reverse-rotate A, B, or both: the bottom element moves to the top |
 
-The goal is a correct sequence that uses as few operations as possible. Searching exhaustively for the shortest sequence becomes impractical as the input grows, so the program uses one of three strategies, named simple, medium and complex. By default it picks one automatically from the size and disorder of the input (the adaptive mode). The strategies are described in the Algorithms section.
+# instructions
+## Requirements and compilation
 
-The project also includes a bonus program, `checker`. It reads a sequence of operations from standard input, applies it to the given numbers, and reports whether the result is sorted.
-
-## Instructions
-
-### Requirements
-
-A Unix-like system with a C compiler (`cc`) and `make`. The programs use only the C standard library and the `read` and `write` system calls.
-
-### Compilation
+A Unix-like environment with `cc` and `make` is required. The project uses the C standard library and the `read` and `write` system calls.
 
 ```sh
-make          # builds ./push_swap
-make bonus    # builds ./checker
-make clean    # removes object files
-make fclean   # removes object files and both binaries
-make re       # fclean, then all
+make          # build ./push_swap
+make bonus    # build ./checker
+make clean    # remove object files
+make fclean   # remove object files and both executables
+make re       # clean and rebuild the mandatory program
 ```
 
-Both programs are compiled with `-Wall -Wextra -Werror`.
+The Makefile uses:
 
-### Running push_swap
+```make
+-Wall -Wextra -Werror
+```
 
-Pass the numbers as separate arguments or as one quoted string:
+`make re` rebuilds the mandatory target only. To rebuild both programs from scratch:
+
+```sh
+make fclean && make && make bonus
+```
+
+## Running push_swap
+
+Numbers can be passed as separate arguments or as one quoted argument:
 
 ```sh
 ./push_swap 3 1 2
 ./push_swap "3 1 2"
 ARG="4 67 3 87 23"; ./push_swap $ARG
 ```
+Input validation rejects:
 
-Each line of output is one operation, and an already-sorted input produces no output. Invalid input prints `Error` to standard error and exits with status 1. Input is rejected if a token is not an optional `+` or `-` followed by digits (for example `abc` or `4.2`), if a value is outside the 32-bit integer range, if a value appears twice, if a sign has no digits, or if an argument is empty.
+- tokens that are not an optional `+` or `-` followed by at least one digit;
+- values outside the range of a 32-bit signed integer;
+- duplicate values;
+- empty arguments or arguments containing only separators.
 
-### Strategy and benchmark options
+Invalid input prints `Error` to standard error and exits with status 1. The program validates the input before sorting, so it does not emit a partial operation sequence for invalid input. With no arguments, `push_swap` exits without output. An already sorted input also produces no operations.
 
-Options start with `--` and may appear anywhere in the arguments. `--adaptive` is the default. `--simple`, `--medium` and `--complex` force a strategy, and only one of them may be given. `--bench` prints statistics to standard error: the disorder of the input, the strategy used, and how many times each operation was performed. Because the statistics go to standard error, they do not interfere with piping the operations into `checker`.
+# Team and division of work
+
+ahoumdi worked on the medium (chunk) and complex (radix) sorts, the checker bonus, and this README. ambename worked on the rest of the mandatory part, including parsing, the stack operations, the simple sort, the benchmark output and the Makefile. Both members regularly reviewed and modified each other's code.
+
+
+## Strategy and benchmark options
+
+The program supports four strategy selections:
+
+| Option | Strategy |
+|---|---|
+| `--adaptive` | Select a strategy using input size and disorder thresholds |
+| `--simple` | Force the simple selection-style strategy |
+| `--medium` | Force the chunk strategy |
+| `--complex` | Force binary radix sort |
+
+Adaptive mode is the default. One strategy option may be supplied. `--bench` may be used with any strategy and prints statistics to standard error, leaving standard output available for the operation sequence.
+
+Options may appear before or after the numbers:
 
 ```sh
-$ ./push_swap --bench --medium 5 4 3 2 1 > /dev/null
+./push_swap --medium 5 4 3 2 1
+./push_swap 5 4 3 2 1 --bench --medium
+```
+
+Example benchmark command:
+
+```sh
+./push_swap --bench --medium 5 4 3 2 1 > /dev/null
+```
+
+For this input, the current implementation reports 17 operations:
+
+```text
 [bench] disorder: 100.00%
-[bench] strategy: Medium / O(n sqrt(n))
-[bench] total_ops: 14
+[bench] strategy: Medium / O(n√n)
+[bench] total_ops: 17
 [bench] sa: 0  sb: 0  ss: 0  pa: 5  pb: 5
-[bench] ra: 1  rb: 1  rr: 0  rra: 0  rrb: 2  rrr: 0
+[bench] ra: 4  rb: 2  rr: 0  rra: 0  rrb: 1  rrr: 0
 ```
 
-### Running checker
+
+## Running checker
+
+Pipe the operation sequence into `checker` using the same input values:
 
 ```sh
-ARG="3 2 1"; ./push_swap $ARG | ./checker $ARG
+ARG="3 2 1"
+./push_swap $ARG | ./checker $ARG
 ```
 
-`checker` prints `OK` if the operations sort the numbers and stack `b` is empty, and `KO` otherwise. An invalid operation or invalid arguments print `Error` to standard error. For example, `printf 'sa\n' | ./checker 2 1 3` prints `OK`.
+The checker prints:
+
+- `OK` when A is sorted in ascending order and B is empty;
+- `KO` when the operations are valid but the final stacks are not in the required state;
+- `Error` to standard error, with a non-zero exit status, for invalid arguments or an invalid operation stream.
+
+The current checker expects each operation to be terminated by a newline. A final operation without a trailing newline is rejected, and an empty line is invalid. For example:
+
+```sh
+printf 'sa\n' | ./checker 2 1 3
+```
+
+prints `OK`.
+
+An empty operation stream is valid: the checker prints `OK` for an already sorted input and `KO` for an unsorted input.
 
 ## Algorithms
 
-### Parsing and validation
+### Parsing, validation, and ranks
 
-Each argument is split into tokens on whitespace (space, tab, newline, carriage return, vertical tab and form feed), so both argument styles shown above work. Each token is checked in three steps. `ft_check_number` checks its syntax. `ft_atoi` converts it into a `long`, which is wide enough that a value just outside the `int` range can still be recognised, and `ft_check_range` rejects anything outside `INT_MIN` to `INT_MAX`. `ft_check_duplicate` rejects a value that is already in the stack. All input is validated before any operation is printed, so a bad argument never produces a partial result.
+Each argument is split on spaces and tabs. Each resulting token is checked by `ft_check_number`, converted by `ft_atoi`, checked against the `int` range by `ft_check_range`, and checked for duplicates by `ft_check_duplicate`. Values are stored in a linked list.
 
-### Disorder and ranks
+Before sorting, `disorder` compares every pair of values. It also assigns each element a rank: the number of input values smaller than that element. Since duplicates are rejected, ranks are unique and range from `0` to `n - 1`.
 
-Before sorting, the program compares every pair of values once. The number of inversions (pairs that are out of order) divided by the total number of pairs is the disorder: 0 for a sorted list, 1 for a reversed one, and about 0.5 for a random one. The same pass gives every element its rank, which is the number of values smaller than it, i.e. its 0-based position in sorted order. For each pair the larger value's counter is incremented, so after the pass each counter equals the number of values below it.
+An inversion is a pair whose earlier element is larger than its later element. Disorder is `0` for sorted input, `1` for reverse-sorted input, and usually near `0.5` for random input. The pairwise calculation takes \(O(n^2)\) comparisons.
 
-All three strategies work on ranks instead of the raw values. The algorithms therefore do not depend on the size or sign of the input numbers, and the bits of a rank can be used directly by the radix sort. The pair comparison costs O(n²), which is about 125,000 comparisons for 500 numbers and is small next to the operation output.
+The strategies use ranks to identify and order elements rather than relying on the raw values' magnitudes. The simple strategy's final three-element helper compares the values directly. This keeps the main sorting logic independent of the input values' signs and magnitudes.
 
-### Simple O(n²) - Selection sort
+### Simple — selection-style sort
 
-The simple strategy works in the manner of a selection sort. While more than three elements remain in `a`, it finds the element with the smallest remaining rank, rotates it to the top of `a` in whichever direction is shorter (`ra` or `rra`), and pushes it onto `b` with `pb`. The last three elements are then sorted in place. Each of the six possible orderings of three elements can be fixed with at most two operations. Finally, `pa` moves everything back to `a`. The values went to `b` from smallest to largest, so they come back from largest to smallest and build an ascending stack in `a`.
+The simple strategy repeatedly finds the next smallest rank in A, rotates it to the top using the shorter direction, and pushes it to B. It stops when three elements remain, sorts those in place, and pushes the saved elements back from B to A.
 
-The cost grows quadratically, because each element may need to be rotated to the top of a stack that is still large. Its advantage is simplicity and low cost on very small inputs. For 4 to 8 random numbers it used the fewest operations of the three strategies, for example 7.3 operations on average for 5 numbers, against 12.9 for medium and 24.8 for complex. That is why the adaptive mode uses it for five numbers or fewer.
+The three-element case is handled with at most two operations.
 
-### Medium O(n√n) - chunk sort
+### Medium — chunk sort
 
-The medium strategy divides the ranks into consecutive chunks. The chunk size is about the square root of the number of elements (10 for 100 numbers, 22 for 500).
+The medium strategy divides the rank range into chunks. The chunk width is computed by the `root` helper, which returns the ceiling of the square root of the input size.
 
-The first phase walks through `a` with `ra`. Whenever the top element belongs to the current chunk, it is pushed to `b` with `pb`. Once a full chunk has moved, the window advances to the next chunk. This continues until the window can no longer advance by a full chunk, and any elements still left in `a` are pushed to `b` as they stand.
+The first phase scans A. Values whose ranks fall inside the current chunk are pushed to B; other values are rotated in A. After the full chunks have been processed, any remaining values are pushed to B.
 
-The second phase brings the values back in order. It takes the largest remaining rank in `b`, rotates `b` in whichever direction is shorter (`rb` or `rrb`) until that value is on top, and pushes it to `a` with `pa`. Repeating this from the largest rank down leaves `a` sorted, with the smallest value on top.
+The second phase extracts ranks from largest to smallest. For each rank, the program searches B with `ft_rank_pos`, rotates that element to the top using the shorter direction, and pushes it back to A. Bringing the largest remaining rank back first leaves A in ascending order.
 
-Each chunk ends up in `b` as a contiguous block, so the second phase only moves values within a small region at a time. There are about √n chunks, and each one needs at most a single pass around `a`, so the first phase costs roughly O(n√n). That matches the label printed by `--bench`. The weakness is that the first phase always rotates forward with `ra` and never uses `rra`, so it can spend more operations than necessary when a value is just behind the window.
+The chunking is intended to keep the number of emitted stack operations around \(O(n\sqrt n)\).
 
-### Complex O(n log n) - radix sort
+### Complex — binary radix sort
 
-The complex strategy is a least-significant-digit radix sort on the ranks, using base 2. The number of passes equals the number of bits needed to write `n - 1` in binary: 7 for 100 numbers and 9 for 500.
+The complex strategy performs a least-significant-bit-first radix sort on the ranks, using base 2.
 
-In each pass, every element of `a` is examined from the top. If the current bit of its rank is 0, it is pushed to `b`. If the bit is 1, it is rotated to the bottom of `a`. After one full scan, `a` holds the elements whose bit was 1, in their original relative order, and `b` holds the elements whose bit was 0. Pushing `b` back onto `a` puts the zeros on top, again in their original relative order. Each pass keeps the order of elements that share a bit, which is what makes the radix method correct: after the last pass, the ranks are in ascending order.
+The number of passes is the number of bits required to represent the largest rank, `n - 1`. During each pass:
 
-The cost of a pass is one operation per element plus one `pa` per zero bit, so the total depends only on the number of elements, not on how they are ordered. Each of the 200 random 100-element inputs in the measurements needed exactly 1,084 operations. The worst case is therefore the same as the average, and the growth is O(n log n). The trade-off is that for smaller inputs the fixed cost is higher than the medium strategy's, as the measurements below show.
+1. If the current bit of the top rank is `0`, the element is pushed from A to B.
+2. If the bit is `1`, the element is rotated to the bottom of A.
+3. After A has been scanned once, all elements in B are pushed back to A.
 
-### Adaptive strategies
+This preserves the relative order of elements within each bit group. Repeating the process for every bit sorts the ranks.
 
-The adaptive mode computes the disorder and chooses a strategy. It uses simple when there are five numbers or fewer, or when the disorder is below 0.2. It uses medium when the disorder is below 0.5, and complex otherwise. The choice for five numbers or fewer agrees with the measurements in the Simple section. For larger inputs, the disorder thresholds do not match the measured costs, because the cheapest strategy also depends on the number of elements. This is described in the Known limitations section.
+The number of passes is \(O(\log n)\), and each pass processes the elements with pushes and rotations, giving an \(O(n\log n)\) operation count.
 
+### Adaptive selection
+
+Adaptive mode chooses a strategy using the input size and disorder:
+
+- simple when there are at most five values, or disorder is below `0.2`;
+- medium when disorder is below `0.5`;
+- complex otherwise.
+
+These are fixed thresholds. They do not account for the full relationship between input size, disorder, and each algorithm's operation count. In particular, random inputs tend to have disorder near `0.5`, so small changes around that boundary can switch between medium and complex. The best strategy can differ by input size; the current adaptive rule is a heuristic, not a guarantee that it selects the lowest-operation strategy.
 
 ## Project structure
 
@@ -119,36 +194,18 @@ The adaptive mode computes the disorder and chooses a strategy. It uses simple w
 | Parsing and validation | `ft_split.c`, `ft_atoi.c`, `ft_check_number.c`, `ft_check_range.c`, `ft_check_duplicate.c`, `ft_error.c` |
 | Stack and memory helpers | `ft_lstnew.c`, `ft_lstadd_back.c`, `ft_free_stack.c`, `ft_free_split.c`, `utils.c` |
 | Stack operations | `operations.c` |
-| Disorder and ranks | `ft_disorder.c` |
-| Sorting | `ft_sort.c` (dispatcher and adaptive choice), `ft_simple.c`, `ft_medium.c`, `ft_complex.c` |
+| Disorder and rank assignment | `ft_disorder.c` |
+| Sorting | `ft_sort.c`, `ft_simple.c`, `ft_medium.c`, `ft_complex.c` |
 | Benchmark output | `ft_benchmark.c` |
-| Checker (bonus) | `checker_bonus.c`, `checker_op_bonus.c`, `checker_utils_bonus.c`, `disorder_bonus.c`, `ft_split_bonus.c`, `helper2_bonus.c`, `helper3_bonus.c`, `parse_bonus.c` |
-
-The headers are `push_swap.h` for the main program and `checker_bonus.h` for the checker. The checker is built from its own copies of the parsing and helper code (files with the `_bonus` suffix) rather than sharing object files with `push_swap`, so a fix to shared logic has to be made in both places.
-
-## contributions and division of work
-
-ahoumdi worked on the medium (chunk) and complex (radix) sorts, the checker bonus, and this README.
-
-ambename worked on the rest of the mandatory part, including parsing, the stack operations, the simple sort, the benchmark output and the Makefile.
-
-Both members regularly reviewed and modified each other's code.
-
-## Known limitations
-
-The adaptive rule chooses between medium and complex by disorder alone, and it ignores size. On random input the disorder is about 0.5, which sits exactly at the 0.5 threshold, so roughly half of all random inputs are sent to complex. Complex only becomes cheaper than medium on random input between 400 and 500 numbers, so for a random 100-element input it costs about 45% more operations than medium. The simple threshold has a similar problem. At 100 numbers, simple was cheaper than medium only for disorder below about 0.10 in the measurements, yet the rule uses simple up to 0.2. A rule that takes both size and disorder into account would avoid these mismatches.
-
-The medium strategy's first phase rotates only forward, as described above, so it cannot use the shorter direction there.
+| Checker | `checker_bonus.c`, `checker_op_bonus.c`, `checker_utils_bonus.c`, `disorder_bonus.c`, `ft_split_bonus.c`, `helper2_bonus.c`, `helper3_bonus.c`, `parse_bonus.c` |
 
 ## Resources
 
-Classic references used for the algorithms and the project:
-
-- The 42 push_swap subject, 42 School, the project brief.
-- Radix sort, https://en.wikipedia.org/wiki/Radix_sort (background for the complex strategy).
-- Bucket sort, https://en.wikipedia.org/wiki/Bucket_sort (background for the chunking in the medium strategy).
-- Selection sort, https://en.wikipedia.org/wiki/Selection_sort (background for the simple strategy).
-- Inversion (discrete mathematics), https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics) (the disorder measure).
+- The 42 `push_swap` subject and project brief.
+- [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
+- [Bucket sort](https://en.wikipedia.org/wiki/Bucket_sort)
+- [Selection sort](https://en.wikipedia.org/wiki/Selection_sort)
+- [Inversion (discrete mathematics)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
 
 ### Use of AI
 

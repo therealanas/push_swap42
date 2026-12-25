@@ -6,7 +6,7 @@
 /*   By: ambename <ambename@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:42:29 by ambename          #+#    #+#             */
-/*   Updated: 2026/12/23 17:56:39 by ambename         ###   ########.fr       */
+/*   Updated: 2026/12/25 08:29:32 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int			is_space(char str);
 int			ft_check_number(char *str);
 int			ft_parse_options(int argc, char **argv, t_data *data);
 void		disorder(t_data *data);
-const char	*ft_op_name(t_op op);
+const	char	*ft_op_name(t_op op);
 void		ft_move(t_data *data, t_op op);
 void		ft_to_top(t_data *data, int pos, int size, t_op rotate);
 int			ft_rank_pos(t_stack *stack, int rank);

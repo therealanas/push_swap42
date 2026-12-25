@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:51 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:40:20 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 16:58:23 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static int	ft_lstsize(t_stack *lst)
 	i = 0;
 	while (lst)
 	{
-		lst->rank = 0;
 		lst = lst->next;
 		i++;
 	}
@@ -38,12 +37,7 @@ static long long	ft_inversions(t_stack *a)
 		while (j)
 		{
 			if (a->value > j->value)
-			{
-				a->rank++;
 				cnt++;
-			}
-			else
-				j->rank++;
 			j = j->next;
 		}
 		a = a->next;

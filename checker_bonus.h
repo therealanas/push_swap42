@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:22 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/24 15:54:47 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/24 16:57:36 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ typedef struct s_stack
 {
 	int				value;
 	struct s_stack	*next;
-	int				rank;
 }	t_stack;
 
 typedef enum e_op

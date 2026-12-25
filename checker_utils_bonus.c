@@ -6,7 +6,7 @@
 /*   By: ahoumdi <ahoumdi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 23:01:51 by ahoumdi           #+#    #+#             */
-/*   Updated: 2026/12/23 18:40:14 by ahoumdi          ###   ########.fr       */
+/*   Updated: 2026/12/25 08:28:32 by ahoumdi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	i = 0;
 	if (s2 == NULL || s1 == NULL)
 		return (NULL);
-	l1 = ft_strlen((char *) s1);
-	l2 = ft_strlen((char *) s2);
+	l1 = ft_strlen(s1);
+	l2 = ft_strlen(s2);
 	r = malloc(l1 + l2 + 1);
 	if (r == NULL)
 		return (NULL);
